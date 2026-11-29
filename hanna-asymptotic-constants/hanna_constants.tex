@@ -31,6 +31,20 @@ The values $t=1,2$ give A101785 and A101786, respectively. Their constants are t
 \]
 with the growth rate $d$ evaluated at the corresponding weight. In the first denominator $33124=182^2$.
 
+\paragraph{Priority for A101785.}
+The case $t=1$ independently verifies Phuc's reformulation of an earlier result.
+Kot\v e\v sovec recorded an exact polynomial for the constant in the
+\href{https://oeis.org/history/view?seq=A101785&v=25}{4 January 2014 revision of A101785}.
+His theorem published on 17 July 2014 [3] also implies Phuc's expression directly.
+In case $p=2$ of that theorem, let $s>1$ be its critical value. Kot\v e\v sovec's equations give
+\[
+ K(s)=4s^4-16s^3+24s^2-18s+5=0,\qquad
+ d=\frac{s(2s-1)}{2(s-1)^2},\qquad c^2=\frac{s^3(s-1)}{2(3s-1)} .
+\]
+Substituting these expressions for $d$ and $c^2$ makes the numerator of
+$182^2c^2+36d^3-2160d^2-1059d+2180$ divisible by $K(s)$.
+Its denominator is nonzero for $s>1$, so the first displayed cubic formula follows.
+
 \paragraph{Coefficient asymptotics.}
 Write $\phi(u)=1+u/(1-tu^2)$ and $W=xA(x)$. The defining equation reads $W=x\phi(W)$ and determines $W$ uniquely by recursion in the degree. Lagrange inversion gives
 \[
@@ -87,7 +101,7 @@ $t$ & $n=100$ & $n=1000$ & $n=10000$ & limit\\\midrule
 
 \noindent [2] P. D. Hanna, \href{https://oeis.org/A101786}{OEIS A101786}, 2004, especially the formula comments of the same authors. \href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A101/A101786.seq}{Machine-readable entry}.
 
-\noindent [3] V. Kot\v e\v sovec, \href{https://oeis.org/A212382/a212382_1.pdf}{Asymptotic of subsequences of A212382}, July 2014. A101785 is its case $p=2$.
+\noindent [3] V. Kot\v e\v sovec, \href{https://oeis.org/A212382/a212382.pdf}{Asymptotic of subsequences of A212382}, July 2014. A101785 is its case $p=2$.
 
 \noindent [4] B. Stufler, \href{https://www.dmg.tuwien.ac.at/stufler/doc/lec/2020rantree.pdf}{Random Trees}, Lemma 5.37 (Gnedenko's lattice local limit theorem).
 \end{document}
