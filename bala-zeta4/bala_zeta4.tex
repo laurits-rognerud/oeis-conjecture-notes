@@ -1,0 +1,91 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{A rational correction for Peter Bala's series for $\zeta(4)$}
+\author{Laurits Rognerud\\\small Produced with an OpenAI research agent; unrefereed}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\noindent In his 12 November 2023 comment on OEIS A013662, Peter Bala gave two exact series and suggested a family of rational corrections to the corresponding series for $\zeta(4)=\sum_{k=1}^\infty k^{-4}$. We prove this all-index assertion by elementary partial fractions, give the correction explicitly, and determine the asymptotic size of its error.
+
+\paragraph{Theorem.} Let $n$ be a nonnegative integer, put $m=2n+1$ and write $(k)_r=k(k+1)\cdots(k+r-1)$ for the rising factorial. Define
+\[
+ S_m=\frac{4(m!)^2}{3}\sum_{k=1}^{\infty}
+ \frac{1-2(-1)^k}{(k+m)^3(k)_{2m+1}}.
+\]
+Then $c_n=\zeta(4)-S_m$ is rational. If $L_m=4/\big((m+1)^3(2m+1)\binom{2m}{m}\big)$, then
+\[
+ \left|\frac{\zeta(4)-c_n}{L_m}-1\right|\le\frac{1}{2m}, \qquad
+ \zeta(4)-c_n\ \sim\ 2\sqrt{\pi}\,4^{-m}m^{-7/2}.
+\]
+Here $\binom{2m}{m}=(2m)!/(m!)^2$, and $\sim$ indicates that the ratio tends to one. In particular all the approximations lie below $\zeta(4)$.
+
+\paragraph{Explicit finite formula.}
+Use the weight $w(s)=1+2(-1)^s$ and define
+\[
+ H_p(m)=\sum_{s=1}^{m}\frac{w(s)}{s^p},\qquad
+ J(m,j)=\sum_{r=m-j+1}^{m+j}\frac{w(r+j)}r .
+\]
+The coefficients in the formula are
+\[
+ A=-\frac43,\qquad B=A\sum_{j=1}^m\frac1{j^2},\qquad
+ E_j=\frac{4(-1)^{m-j}(m!)^2}{3 j^3(m-j)!(m+j)!}\quad(1\le j\le m).
+\]
+With this notation the rational correction is
+\[
+ \boxed{\displaystyle c_n=A H_4(m)+B H_2(m)-\sum_{j=1}^m E_j J(m,j).}
+\]
+
+\paragraph{Proof.}
+Put $s=k+m$. As $m$ is odd, the original weight becomes $w(s)$. The rational function multiplying it is
+\[
+ R(s)=\frac{4(m!)^2}{3s^4\prod_{j=1}^{m}(s^2-j^2)}
+ =\frac{A}{s^4}+\frac{B}{s^2}
+       +\sum_{j=1}^m E_j\left(\frac1{s-j}-\frac1{s+j}\right).
+\]
+To verify this decomposition, multiply by $s^4$ and expand about zero. The result is
+$A\prod_{j=1}^m(1-s^2/j^2)^{-1}$, whose constant and quadratic coefficients are $A$ and $B$. At $s=j>0$ the factor multiplying the singular linear term in the denominator is
+\[
+ j^4(2j)\prod_{\substack{1\le i\le m\\ i\ne j}}(j-i)(j+i)
+   =j^3(-1)^{m-j}(m-j)!(m+j)! .
+\]
+Indeed the two products before multiplication by $2j$ equal
+$(j-1)!(-1)^{m-j}(m-j)!$ and $(m+j)!/(j!\,2j)$.
+The residue is therefore $E_j$, and evenness gives residue $-E_j$ at $-j$. The difference of the two sides has no poles, and as a polynomial tending to zero at infinity it vanishes.
+
+For $p=2,4$, splitting the positive integers into even and odd terms gives
+\[
+ \sum_{s=1}^{\infty}\frac{w(s)}{s^p}=(2^{2-p}-1)\zeta(p),
+ \qquad \zeta(p)=\sum_{s=1}^{\infty}s^{-p}.
+\]
+The multiplier is zero at $p=2$ and $-3/4$ at $p=4$. For the simple poles, changing the variable in each of the two finite sums gives, for $K\ge m+2j$,
+\[
+ \sum_{s=m+1}^K w(s)\left(\frac1{s-j}-\frac1{s+j}\right)
+   =J(m,j)-\sum_{r=K-j+1}^{K+j}\frac{w(r+j)}r .
+\]
+Both shifts have the same parity; the upper sum vanishes as $K\to\infty$ because it has $2j$ terms of absolute size at most $3/(K-j+1)$. Consequently the total contribution of the fourth-order pole is $A(-3\zeta(4)/4-H_4(m))$, that of the second-order pole is $-BH_2(m)$, and the simple-pole sum is $\sum_j E_jJ(m,j)$. Since $-3A/4=1$, subtracting from $\zeta(4)$ gives the displayed formula for $c_n$.
+
+\paragraph{Error.} The $k=1$ term of $S_m$ is $L_m$. Each weight has absolute value at most three, and $k+m\ge m+1$ for $k\ge2$. The identity
+\[
+ \frac1{(k)_{2m+1}}
+ =\frac1{2m}\left(\frac1{(k)_{2m}}-\frac1{(k+1)_{2m}}\right)
+\]
+shows that $\sum_{k=2}^\infty 1/(k)_{2m+1}=1/(2m(2m+1)!)$. Hence
+\[
+ |S_m-L_m|
+ \le \frac{4(m!)^2}{(m+1)^3}\frac1{2m(2m+1)!}
+ =\frac{L_m}{2m}.
+\]
+Finally, Stirling's formula gives $\binom{2m}{m}\sim 4^m/\sqrt{\pi m}$, proving the asserted error equivalent.
+
+\paragraph{Checks.}
+The finite formula reproduces Bala's five listed rationals exactly, beginning with $1$, $35053/32400$, and $2061943067/1905120000$. For $0\le n\le15$ the accompanying checker verifies every residue, the complete partial-fraction identity at integer arguments, and the finite-sum shift identity by exact rational arithmetic. Independently, it sums the first 200 terms of the original series and uses the same factorial telescope to bound the absolute remaining tail. As sample values,
+\[
+ \zeta(4)-c_4=4.287494777554\ldots\times10^{-9},\qquad
+ \zeta(4)-c_{15}=4.144976804729\ldots\times10^{-24}.
+\]
+
+\paragraph{Sources.}
+Peter Bala, \href{https://oeis.org/A013662}{OEIS A013662}, formula comment of 12 November 2023; see the \href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A013/A013662.seq}{machine-readable entry}. Bala's earlier \href{https://oeis.org/A013662/a013662.pdf}{New series for old functions} (2009) gives related series transformations. For broader work on rational approximations to $\zeta(4)$, see R. Marcovecchio and W. Zudilin, \href{https://arxiv.org/abs/1905.12579}{Hypergeometric rational approximations to $\zeta(4)$} (2020). The result here concerns Bala's specified series and its error.
+\end{document}

@@ -1,0 +1,93 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref,microtype}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\title{Two asymptotic constants for Hanna's algebraic generating functions}
+\author{Laurits Rognerud\\\small Produced with an OpenAI research agent; unrefereed}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\noindent On 27 November 2026, Le Duy Phuc conjectured exact expressions for the leading constants of OEIS A101785 and A101786 in terms of their growth rates. We verify both expressions as specializations of a single identity for all positive real weights. Paul D. Hanna supplied the underlying sequences. V\'aclav Kot\v e\v sovec had already given their growth rates and numerical constants, an algebraic equation for the first constant, and a proof of the asymptotic for the first sequence within a different parametrized family [1--3].
+
+\paragraph{Theorem.} For a positive real number $t$, define coefficients $a_n(t)$ by the formal power series $A(x)=\sum_{n\ge0}a_n(t)x^n$ satisfying
+\[
+ A(x)=1+\frac{xA(x)}{1-tx^2A(x)^2}.
+\]
+Let $\tau$ be the unique root of $(1-t\tau^2)^2=2t\tau^3$ in $(0,1/\sqrt t)$ and set $d=1/\tau+1/(1-t\tau^2)$. Then
+\[
+ a_n(t)\ \sim\ \frac{c\,d^n}{\sqrt{\pi}\,n^{3/2}},
+ \qquad c>0,\qquad 4t(64t+27)^2c^2=P_t(d),
+\]
+where the symbol $\sim$ means that the ratio tends to one as $n$ tends to infinity, and
+\begin{align*}
+P_t(y)={}&-36y^3+(1024t^2+848t+288)y^2\\
+&+(512t^2+556t-9)y-1024t^3-976t^2-180t .
+\end{align*}
+The values $t=1,2$ give A101785 and A101786, respectively. Their constants are the positive square roots of
+\[
+ \frac{-36d^3+2160d^2+1059d-2180}{33124},
+ \qquad
+ \frac{-36d^3+6080d^2+3151d-12456}{192200},
+\]
+with the growth rate $d$ evaluated at the corresponding weight. In the first denominator $33124=182^2$.
+
+\paragraph{Coefficient asymptotics.}
+Write $\phi(u)=1+u/(1-tu^2)$ and $W=xA(x)$. The defining equation reads $W=x\phi(W)$ and determines $W$ uniquely by recursion in the degree. Lagrange inversion gives
+\[
+ a_n(t)=[x^{n+1}]W=\frac{1}{n+1}[u^n]\phi(u)^{n+1},
+\]
+where brackets extract the indicated coefficient. The left side of the root equation for $\tau$ decreases strictly from one to zero on the stated interval, and the right side increases strictly from zero. This equation is exactly $\tau\phi'(\tau)=\phi(\tau)$.
+
+Assign probabilities $\Pr(X=j)=[u^j]\phi(u)\,\tau^j/\phi(\tau)$ to the nonnegative integers $j$. They sum to one. Both 0 and 1 have positive probability, so the lattice span is one. Since $\tau<1/\sqrt t$, this law has an exponential moment. Its mean is $\tau\phi'(\tau)/\phi(\tau)=1$. Its variance $\sigma^2$ equals $\tau^2\phi''(\tau)/\phi(\tau)$ by the second factorial moment identity, and is positive. If $S_N$ is the sum of $N$ independent copies of $X$, then
+\[
+ [u^n]\phi(u)^{n+1}=\phi(\tau)^{n+1}\tau^{-n}\Pr(S_{n+1}=n).
+\]
+By the span-one lattice local central limit theorem [4], this probability is asymptotic to $1/(\sigma\sqrt{2\pi(n+1)})$. Indeed its argument differs by one from the mean. Since $d=\phi(\tau)/\tau$, the asserted coefficient form follows with
+\[
+ c=\frac{\phi(\tau)}{\sqrt{2}\sigma}
+   =d\sqrt{\frac{\phi(\tau)}{2\phi''(\tau)}},\qquad
+ \phi''(u)=\frac{2tu(3+tu^2)}{(1-tu^2)^3}.
+\]
+
+\paragraph{Algebraic certificate.}
+Define $h=1-tu^2$, $f=h^2-2tu^3$, $D=\phi(u)/u$, $B=4t(64t+27)^2$, and
+\[
+ Q_t(y)=4y^4-12y^3+(12-8t)y^2-(20t+4)y+4t^2+t.
+\]
+The following short exact polynomial divisions verify both $Q_t(d)=0$ and the claimed formula for $c^2$. The notation $\operatorname{rem}_u$ means ordinary polynomial remainder in $u$ over rational functions of $t$. Defining each dividend fully specifies a reproducible certificate.
+\begin{align*}
+ \operatorname{rem}_u\!\left((uh)^4 Q_t(D),f\right)&=0,\\
+ \operatorname{rem}_u\!\left(Bu^3h^3(tu^2+3)
+ \left(\frac{D^2\phi(u)}{2\phi''(u)}-\frac{P_t(D)}B\right),f\right)&=0 .
+\end{align*}
+For example, the following excerpt gives the identical arithmetic in SymPy with the symbols above already defined.
+\begin{verbatim}
+for dividend in ( (u*h)**4 * Q(D),
+                  B*u**3*h**3*(t*u**2+3) *
+                  (D**2*phi/(2*diff(phi,u,2)) - P(D)/B) ):
+    g = cancel(dividend)
+    assert denom(g) == 1
+    q, r = div(g, f, u, domain=QQ.frac_field(t))
+    assert r == 0 and cancel(q*f-g) == 0
+\end{verbatim}
+All multiplying factors are nonzero at $u=\tau$. Specialization in positive $t$ is valid since polynomial long division uses leading coefficient $t^2$ of $f$, which is nonzero. Substituting $\tau$ therefore proves both claims. The growth rate also satisfies $d\in(3,4)$ in the two OEIS cases. For $t=1$ bracket $\tau$ between $0.5939$ and $0.5940$, and for $t=2$ between $0.4477$ and $0.4478$, by opposite signs of $f$. In both cases the respective quartic $Q_t$ changes sign between 3 and 4 and is strictly increasing for $y\ge3$ (its first and second derivatives are positive there). Thus these $d$ coincide with the roots specified in the entries.
+
+\paragraph{Verification.} The accompanying checker compares the defining generating function, the published binomial sum and Kot\v e\v sovec's recurrence exactly for $0\le n\le90$. It also checks the Lagrange coefficients through $n=30$, the critical moments and the symbolic remainders. The quantity tabulated below is $a_n(t)\sqrt{\pi}n^{3/2}/d^n$, computed using exact integer recurrence values. The limit is the value from the theorem.
+
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$t$ & $n=100$ & $n=1000$ & $n=10000$ & limit\\\midrule
+1 & 0.815909103 & 0.824074647 & 0.824899053 & 0.824990743\\
+2 & 0.677618099 & 0.684674145 & 0.685386433 & 0.685465651\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{References.}
+[1] P. D. Hanna, \href{https://oeis.org/A101785}{OEIS A101785}, 2004, especially the formula comments of V. Kot\v e\v sovec and Le Duy Phuc. The \href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A101/A101785.seq}{machine-readable entry} carries the November conjecture.
+
+\noindent [2] P. D. Hanna, \href{https://oeis.org/A101786}{OEIS A101786}, 2004, especially the formula comments of the same authors. \href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A101/A101786.seq}{Machine-readable entry}.
+
+\noindent [3] V. Kot\v e\v sovec, \href{https://oeis.org/A212382/a212382_1.pdf}{Asymptotic of subsequences of A212382}, July 2014. A101785 is its case $p=2$.
+
+\noindent [4] B. Stufler, \href{https://www.dmg.tuwien.ac.at/stufler/doc/lec/2020rantree.pdf}{Random Trees}, Lemma 5.37 (Gnedenko's lattice local limit theorem).
+\end{document}
