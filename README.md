@@ -1,5 +1,7 @@
 # Notes on three OEIS conjectures
 
+[Public research index](https://github.com/laurits-rognerud/math-research-index) · [ζ(4)](https://github.com/laurits-rognerud/oeis-conjecture-notes/blob/main/bala-zeta4/bala_zeta4.pdf) · [Hanna](https://github.com/laurits-rognerud/oeis-conjecture-notes/blob/main/hanna-asymptotic-constants/hanna_constants.pdf) · [Inventory](https://github.com/laurits-rognerud/oeis-conjecture-notes/blob/main/inventory-row-sums/inventory_rows.pdf)
+
 Laurits Rognerud, 29 November 2026. These unrefereed research notes were produced with an OpenAI AI agent. Each folder contains a PDF, its LaTeX source and a Python checker.
 
 ## Hanna’s sequences A101785 and A101786
